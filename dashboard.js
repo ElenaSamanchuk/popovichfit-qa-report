@@ -34,20 +34,49 @@ function renderRows(rows) {
   for (const row of rows) { const item = el('li'); const badge = el('span'); stateBadge(badge, row.status); item.append(el('span',row.name), badge); list.append(item); }
   return list;
 }
-function renderFindings(rows) {
-  const findings = rows.filter(row => row.status !== 'passed' || (row.warnings || 0) > 0);
+function validDetailText(value) { return typeof value === 'string' && value.length > 0 && value.length <= 700; }
+function readSuiteDetails(source, moduleId) {
+  const suite = source?.schema === 1 ? source.suites?.[moduleId] : null;
+  if (!suite || !Number.isFinite(Date.parse(suite.sourceUpdatedAt)) || !Array.isArray(suite.rows) || suite.rows.length > 40) return null;
+  if (suite.note !== undefined && !validDetailText(suite.note)) return null;
+  const valid = suite.rows.every(row => validDetailText(row.name) && allowedStatuses.has(row.status) &&
+    validDetailText(row.expected) && validDetailText(row.next) && Array.isArray(row.details) && row.details.length <= 8 &&
+    row.details.every(detail => ['scenario','observed','expected','next'].every(key => validDetailText(detail[key]))));
+  return valid ? suite : null;
+}
+function renderFindings(module, data, allDetails) {
+  const suite = readSuiteDetails(allDetails, module.id);
+  const currentDetail = suite?.sourceUpdatedAt === data.updatedAt;
+  const findings = data.rows.filter(row => row.status !== 'passed' || (row.warnings || 0) > 0 || ['payments','learning'].includes(module.id));
   if (!findings.length) return null;
-  const section = el('section', undefined, 'findings');
-  section.append(el('h3', 'Ошибки, блокировки и предупреждения'));
-  const list = el('ul', undefined, 'finding-list');
-  for (const row of findings) {
-    const item = el('li'); const head = el('div', undefined, 'finding-heading');
-    const badge = el('span'); stateBadge(badge, row.status);
-    head.append(el('strong', row.name), badge);
-    item.append(head, el('p', row.reason || 'Подробная причина пока не опубликована.'));
-    list.append(item);
+  if (module.id === 'popovich') {
+    const priority = {failed:0, blocked:1, warnings:2, skipped:3, interrupted:4};
+    findings.sort((a,b) => (priority[a.status] ?? 9) - (priority[b.status] ?? 9));
   }
-  section.append(list); return section;
+  const section = el('section', undefined, 'findings');
+  section.append(el('h3', ['payments','learning'].includes(module.id) ? 'Что проверили' : 'Что обнаружили и что проверить'));
+  if (currentDetail && suite.note) section.append(el('p', suite.note, 'finding-context'));
+  else if (suite && !currentDetail) section.append(el('p', 'Обновлён результат запуска. Подробные измерения предыдущего запуска в этой таблице не используются.', 'finding-context'));
+  const wrapper = el('div', undefined, 'findings-table-wrap');
+  const table = el('table', undefined, 'findings-table'), head = el('thead'), headings = el('tr');
+  const labels = ['Сценарий','Что обнаружено','Ожидалось','Что проверить'];
+  for (const label of labels) { const heading=el('th',label); heading.scope='col'; headings.append(heading); }
+  head.append(headings);
+  const body = el('tbody');
+  for (const row of findings) {
+    const matching = suite?.rows.find(entry => entry.name === row.name && entry.status === row.status);
+    // Diagnostic measurements supplement only the exact report they were checked against.
+    const details = currentDetail && matching?.details?.length ? matching.details : [{scenario:row.name,observed:row.reason || (row.status==='passed'?'Сценарий выполнен успешно.':'Подробные результаты текущего запуска пока не опубликованы.'),expected:matching?.expected || 'Сценарий выполняется в соответствии с ожидаемым результатом.',next:matching?.next || 'Уточнить результат следующей проверки.'}];
+    for (const detail of details) {
+      const tr = el('tr'), scenario = el('th'); scenario.scope='row';
+      const badge=el('span');stateBadge(badge,row.status);scenario.append(el('strong',detail.scenario),badge);tr.append(scenario);
+      for (const [i,key] of ['observed','expected','next'].entries()) {
+        const cell=el('td',detail[key]);cell.dataset.label=labels[i+1];tr.append(cell);
+      }
+      body.append(tr);
+    }
+  }
+  table.append(head,body);wrapper.append(table);section.append(wrapper);return section;
 }
 function renderTable(rows) {
   const wrapper = el('div', undefined, 'table-scroll'); const table=el('table');
@@ -58,7 +87,7 @@ function renderTable(rows) {
     const cell=el('td'), badge=el('span'); stateBadge(badge,row.status); cell.append(badge); r.append(cell); body.append(r);
   } table.append(head,body); wrapper.append(table); return wrapper;
 }
-function renderCard(module, data) {
+function renderCard(module, data, details) {
   const card = document.getElementById(module.id), content = card.querySelector('[data-content]');
   const date = new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Minsk'}).format(new Date(data.updatedAt));
   stateBadge(card.querySelector('[data-status]'),data.status);
@@ -69,23 +98,25 @@ function renderCard(module, data) {
     const wrapper=el('div', undefined, 'coverage'); for (const [key,label] of Object.entries(labels)) if(isCount(data.coverage[key]))wrapper.append(el('span',`${data.coverage[key]} ${label}`));
     content.append(wrapper);
   }
-  const findings = renderFindings(data.rows);
+  const findings = renderFindings(module, data, details);
   if (findings) content.append(findings);
   if (module.table) content.append(renderTable(data.rows));
-  else if (data.rows.length > 6) {
+  else if (data.rows.length > 6 || (findings && !['payments','learning'].includes(module.id))) {
     const details = el('details', undefined, 'scenario-details');
     details.append(el('summary', `Все проверки (${data.rows.length})`), renderRows(data.rows));
     content.append(details);
-  } else content.append(renderRows(data.rows));
+  } else if (!findings) content.append(renderRows(data.rows));
   card.hidden=false;
 }
-async function load(module) {
+async function load(module, details) {
   const card=document.getElementById(module.id);
-  try { const response=await fetch('./data/'+module.file,{cache:'no-store'}); if(!response.ok)throw Error('http'); const result=validate(await response.json()); renderCard(module,result); return result.status; }
+  try { const response=await fetch('./data/'+module.file,{cache:'no-store'}); if(!response.ok)throw Error('http'); const result=validate(await response.json()); renderCard(module,result,details); return result.status; }
   catch { if(module.optional)return null; stateBadge(card.querySelector('[data-status]'),'unknown'); card.querySelector('[data-content]').replaceChildren(el('p','Актуальный результат сейчас недоступен. Обновите страницу позднее.','error')); return 'unknown'; }
 }
 async function initialize() {
-  const states=(await Promise.all(modules.map(load))).filter(Boolean), passed=states.filter(status=>status==='passed').length;
+  let details = null;
+  try { const response=await fetch('./data/finding-details.json',{cache:'no-store'}); if(response.ok) details=await response.json(); } catch {}
+  const states=(await Promise.all(modules.map(module=>load(module,details)))).filter(Boolean), passed=states.filter(status=>status==='passed').length;
   document.getElementById('overview').textContent=`${passed} из ${states.length} направлений пройдены`;
 }
 initialize();

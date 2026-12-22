@@ -73,3 +73,28 @@ footer { margin: 24px 0; color: #626e83; font-size: 12px; }
 .finding-heading .badge{flex-shrink:0}
 .finding-list p,.overall-reason{font-size:12px;line-height:1.5;color:#526078;margin:6px 0 0;overflow-wrap:anywhere}
 @media (max-width:480px){.finding-heading{flex-wrap:wrap}.finding-list li{padding:10px}}
+
+/* Full finding table remains visible; on a phone each scenario uses an independent labeled card. */
+.finding-context { padding: 10px 13px; margin: 0 0 14px; border-radius: 10px; background: #f2f5fc; color: #53617b; font-size: 13px; }
+.findings-table-wrap { border: 1px solid #e1e6f0; border-radius: 12px; overflow: hidden; }
+.findings-table { width: 100%; min-width: 0; table-layout: fixed; }
+.findings-table th, .findings-table td { vertical-align: top; overflow-wrap: anywhere; }
+.findings-table thead th:first-child { width: 19%; }
+.findings-table thead th:nth-child(2) { width: 33%; }
+.findings-table thead th:nth-child(3) { width: 23%; }
+.findings-table tbody th { background: #fff; color: #24292f; font-weight: 650; }
+.findings-table tbody th strong { display: block; font-size: 13px; margin-bottom: 8px; }
+.findings-table td { color: #394458; font-size: 13px; line-height: 1.5; }
+.findings-table tbody tr:last-child th { border-bottom: 0; }
+.findings-table .badge { white-space: normal; }
+@media (max-width: 760px) {
+  .findings-table-wrap { border: 0; border-radius: 0; overflow: visible; }
+  .findings-table, .findings-table tbody, .findings-table tr, .findings-table th, .findings-table td { display: block; width: 100%; }
+  .findings-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .findings-table tbody tr { margin: 0 0 10px; border: 1px solid #e1e6f0; border-radius: 12px; overflow: hidden; }
+  .findings-table th, .findings-table td { padding: 9px 12px; border: 0; }
+  .findings-table tbody th { background: #f4f6fb; }
+  .findings-table tbody td + td { border-top: 1px solid #e9edf5; }
+  .findings-table td::before { content: attr(data-label); display: block; font-weight: 650; font-size: 12px; color: #67758d; margin: 0 0 2px; }
+  .findings-table tbody th strong { margin-bottom: 6px; }
+}
