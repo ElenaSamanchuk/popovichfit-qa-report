@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T20:27:44.087Z",
-  "status": "blocked",
+  "updatedAt": "2026-12-22T20:41:32.484Z",
+  "status": "warnings",
   "counts": {
-    "passed": 128,
+    "passed": 145,
     "failed": 0,
-    "blocked": 1,
+    "blocked": 0,
     "warnings": 18,
     "skipped": 0,
     "interrupted": 0
@@ -27,11 +27,10 @@
     },
     {
       "name": "Medvediva",
-      "status": "blocked",
-      "passed": 0,
+      "status": "passed",
+      "passed": 17,
       "failed": 0,
-      "warnings": 0,
-      "reason": "1 × Проверка не сформировала итоговый отчёт; завершение сценариев не подтверждено."
+      "warnings": 0
     },
     {
       "name": "PopovichFit",
@@ -65,8 +64,8 @@
   ],
   "coverage": {
     "profiles": 7,
-    "pages": 74,
-    "videos": 28,
-    "checkouts": 39
+    "pages": 85,
+    "videos": 29,
+    "checkouts": 43
   }
 }
