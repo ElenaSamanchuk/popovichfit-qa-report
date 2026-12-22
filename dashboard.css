@@ -63,3 +63,13 @@ footer { margin: 24px 0; color: #626e83; font-size: 12px; }
 .scenario-details summary { padding: 12px 0 2px; color: #415cb1; font-weight: 650; font-size: 13px; cursor: pointer; }
 .scenario-details[open] summary { padding-bottom: 10px; }
 @media (min-width: 761px) { #guest .metrics { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+
+.findings{margin-top:20px;padding:14px 0;border-top:1px solid var(--border,#e6e9f2)}
+.findings h3{margin:0 0 11px;font-size:14px;font-weight:650;color:var(--ink,#202735)}
+.finding-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.finding-list li{padding:10px 12px;border:1px solid #e8ebf3;border-radius:10px;background:#f8f9fc;min-width:0}
+.finding-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-width:0}
+.finding-heading strong{font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.finding-heading .badge{flex-shrink:0}
+.finding-list p,.overall-reason{font-size:12px;line-height:1.5;color:#526078;margin:6px 0 0;overflow-wrap:anywhere}
+@media (max-width:480px){.finding-heading{flex-wrap:wrap}.finding-list li{padding:10px}}

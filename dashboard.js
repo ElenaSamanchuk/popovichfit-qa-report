@@ -12,7 +12,8 @@ function el(tag, text, className) { const result = document.createElement(tag); 
 function isCount(value) { return Number.isSafeInteger(value) && value >= 0; }
 function validate(data) {
   if (data?.schema !== 1 || !allowedStatuses.has(data.status) || !Number.isFinite(Date.parse(data.updatedAt)) || !Array.isArray(data.rows) || data.rows.length > 200) throw new Error('schema');
-  if (!metrics.every(([key]) => isCount(data.counts?.[key])) || !data.rows.every(row => typeof row.name === 'string' && row.name.length <= 160 && allowedStatuses.has(row.status))) throw new Error('schema');
+  if (data.reason !== undefined && (typeof data.reason !== 'string' || data.reason.length > 500)) throw new Error('schema');
+  if (!metrics.every(([key]) => isCount(data.counts?.[key])) || !data.rows.every(row => typeof row.name === 'string' && row.name.length <= 160 && allowedStatuses.has(row.status) && (row.reason === undefined || (typeof row.reason === 'string' && row.reason.length <= 500)))) throw new Error('schema');
   return data;
 }
 function stateBadge(node, status) { node.textContent = statusText[status] || statusText.unknown; node.className = 'badge ' + (status === 'warnings' ? 'warning' : status); }
@@ -33,6 +34,21 @@ function renderRows(rows) {
   for (const row of rows) { const item = el('li'); const badge = el('span'); stateBadge(badge, row.status); item.append(el('span',row.name), badge); list.append(item); }
   return list;
 }
+function renderFindings(rows) {
+  const findings = rows.filter(row => row.status !== 'passed' || (row.warnings || 0) > 0);
+  if (!findings.length) return null;
+  const section = el('section', undefined, 'findings');
+  section.append(el('h3', 'Ошибки, блокировки и предупреждения'));
+  const list = el('ul', undefined, 'finding-list');
+  for (const row of findings) {
+    const item = el('li'); const head = el('div', undefined, 'finding-heading');
+    const badge = el('span'); stateBadge(badge, row.status);
+    head.append(el('strong', row.name), badge);
+    item.append(head, el('p', row.reason || 'Подробная причина пока не опубликована.'));
+    list.append(item);
+  }
+  section.append(list); return section;
+}
 function renderTable(rows) {
   const wrapper = el('div', undefined, 'table-scroll'); const table=el('table');
   const head=el('thead'), tr=el('tr'); ['Бренд','Пройдено','Ошибки','Предупреждения','Итог'].forEach((label,i)=>tr.append(el('th',label,i>0&&i<4?'number':''))); head.append(tr);
@@ -47,11 +63,14 @@ function renderCard(module, data) {
   const date = new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Minsk'}).format(new Date(data.updatedAt));
   stateBadge(card.querySelector('[data-status]'),data.status);
   content.replaceChildren(el('p',`Последний результат ${date} МСК`, 'updated'), ...renderMetrics(data.counts));
+  if (data.reason) content.append(el('p', data.reason, 'overall-reason'));
   if (data.coverage) {
     const labels = { profiles:'профилей',pages:'страниц',videos:'источников видео',checkouts:'ссылок на оформление' };
     const wrapper=el('div', undefined, 'coverage'); for (const [key,label] of Object.entries(labels)) if(isCount(data.coverage[key]))wrapper.append(el('span',`${data.coverage[key]} ${label}`));
     content.append(wrapper);
   }
+  const findings = renderFindings(data.rows);
+  if (findings) content.append(findings);
   if (module.table) content.append(renderTable(data.rows));
   else if (data.rows.length > 6) {
     const details = el('details', undefined, 'scenario-details');
