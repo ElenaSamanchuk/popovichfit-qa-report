@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-22T19:51:12.900Z",
+  "status": "failed",
+  "counts": {
+    "passed": 144,
+    "failed": 2,
+    "blocked": 0,
+    "warnings": 17,
+    "skipped": 0,
+    "interrupted": 0
+  },
+  "rows": [
+    {
+      "name": "PlatformaX (публичный сайт)",
+      "status": "passed",
+      "passed": 9,
+      "failed": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Kinezio",
+      "status": "passed",
+      "passed": 23,
+      "failed": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Medvediva",
+      "status": "passed",
+      "passed": 17,
+      "failed": 0,
+      "warnings": 0
+    },
+    {
+      "name": "PopovichFit",
+      "status": "failed",
+      "passed": 16,
+      "failed": 1,
+      "warnings": 17
+    },
+    {
+      "name": "BI13",
+      "status": "passed",
+      "passed": 35,
+      "failed": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Kochfit",
+      "status": "passed",
+      "passed": 30,
+      "failed": 0,
+      "warnings": 0
+    },
+    {
+      "name": "Система ясности",
+      "status": "failed",
+      "passed": 14,
+      "failed": 1,
+      "warnings": 0
+    }
+  ],
+  "coverage": {
+    "profiles": 7,
+    "pages": 85,
+    "videos": 29,
+    "checkouts": 43
+  }
+}

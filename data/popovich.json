@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-22T19:39:39.941Z",
+  "status": "failed",
+  "counts": {
+    "passed": 10,
+    "failed": 6,
+    "blocked": 2,
+    "warnings": 0,
+    "skipped": 0,
+    "interrupted": 0
+  },
+  "rows": [
+    {
+      "name": "Поиск и очистка",
+      "status": "passed"
+    },
+    {
+      "name": "Полный глобальный поиск",
+      "status": "blocked"
+    },
+    {
+      "name": "Применение фильтра типа",
+      "status": "passed"
+    },
+    {
+      "name": "Применение фильтра длительности",
+      "status": "passed"
+    },
+    {
+      "name": "Применение фильтра оборудования",
+      "status": "passed"
+    },
+    {
+      "name": "Применение фильтра сложности",
+      "status": "passed"
+    },
+    {
+      "name": "Применение фильтра тегов",
+      "status": "passed"
+    },
+    {
+      "name": "Состав выдачи: тип",
+      "status": "failed"
+    },
+    {
+      "name": "Состав выдачи: длительность",
+      "status": "failed"
+    },
+    {
+      "name": "Состав выдачи: оборудование",
+      "status": "failed"
+    },
+    {
+      "name": "Состав выдачи: сложность",
+      "status": "failed"
+    },
+    {
+      "name": "Состав выдачи: теги",
+      "status": "failed"
+    },
+    {
+      "name": "Состав выдачи сочетаний",
+      "status": "passed"
+    },
+    {
+      "name": "Смена запроса и пустой результат",
+      "status": "passed"
+    },
+    {
+      "name": "Применение сочетаний",
+      "status": "passed"
+    },
+    {
+      "name": "Границы диапазонов длительности",
+      "status": "blocked"
+    },
+    {
+      "name": "Поиск известных тренировок",
+      "status": "passed"
+    },
+    {
+      "name": "Поиск с фильтром сложности",
+      "status": "failed"
+    }
+  ]
+}

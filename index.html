@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>QA · результаты автотестов</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span><span>PlatformaX <small>QA</small></span></div>
+    <span class="topbar-note">Последние завершённые проверки</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Автотесты · результаты</p>
+        <h1>Состояние проверок</h1>
+        <p>Покрытие и результат последнего прогона каждого сценария.</p>
+      </div>
+      <div class="overview" id="overview" aria-live="polite">Загрузка результатов…</div>
+    </section>
+    <section class="suite-grid" aria-label="Результаты по направлениям">
+      <article class="card" id="popovich">
+        <div class="card-top"><div><p class="eyebrow">PopovichFit · тестовый стенд</p><h2>Поиск и фильтры</h2></div><span class="badge" data-status>Загрузка</span></div>
+        <div data-content></div>
+        <noscript>Для просмотра актуальных результатов включите JavaScript.</noscript>
+      </article>
+      <article class="card" id="learning">
+        <div class="card-top"><div><p class="eyebrow">PlatformaX · собственная QA-школа, прод</p><h2>Автооткрытие и сертификаты</h2></div><span class="badge" data-status>Загрузка</span></div>
+        <div data-content></div>
+        <noscript>Для просмотра актуальных результатов включите JavaScript.</noscript>
+      </article>
+      <article class="card full" id="guest">
+        <div class="card-top"><div><p class="eyebrow">PlatformaX и бренды · публичные сайты</p><h2>Гостевые сценарии</h2></div><span class="badge" data-status>Загрузка</span></div>
+        <div data-content></div>
+        <noscript>Для просмотра актуальных результатов включите JavaScript.</noscript>
+      </article>
+      <article class="card full" id="payments" hidden>
+        <div class="card-top"><div><p class="eyebrow">PopovichFit · тестовый стенд</p><h2>Оплаты и подписки</h2></div><span class="badge" data-status>Загрузка</span></div>
+        <div data-content></div>
+      </article>
+    </section>
+    <footer>Пройдено — сценарий подтвердил ожидаемый результат. Предупреждения, ошибки и заблокированные проверки учитываются отдельно. Отчёт отражает проверенные сценарии и среды.</footer>
+  </main>
+</body>
+</html>

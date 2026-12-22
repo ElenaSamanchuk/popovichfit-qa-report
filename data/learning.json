@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-22T19:50:12.058Z",
+  "status": "passed",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0,
+    "warnings": 0,
+    "skipped": 0,
+    "interrupted": 0
+  },
+  "rows": [
+    {
+      "name": "Урок открывается после заданной даты",
+      "status": "passed"
+    },
+    {
+      "name": "Сертификат выдается автоматически после выполнения условия",
+      "status": "passed"
+    }
+  ]
+}
