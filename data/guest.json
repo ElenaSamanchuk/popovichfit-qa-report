@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T19:51:12.900Z",
-  "status": "failed",
+  "updatedAt": "2026-12-22T20:27:44.087Z",
+  "status": "blocked",
   "counts": {
-    "passed": 144,
-    "failed": 2,
-    "blocked": 0,
-    "warnings": 17,
+    "passed": 128,
+    "failed": 0,
+    "blocked": 1,
+    "warnings": 18,
     "skipped": 0,
     "interrupted": 0
   },
@@ -27,18 +27,19 @@
     },
     {
       "name": "Medvediva",
-      "status": "passed",
-      "passed": 17,
+      "status": "blocked",
+      "passed": 0,
       "failed": 0,
-      "warnings": 0
+      "warnings": 0,
+      "reason": "1 × Проверка не сформировала итоговый отчёт; завершение сценариев не подтверждено."
     },
     {
       "name": "PopovichFit",
-      "status": "failed",
+      "status": "warnings",
       "passed": 16,
-      "failed": 1,
-      "warnings": 17,
-      "reason": "Видимая ссылка на оформление курса «Коррекция» открывается, но ожидаемая форма оплаты не подтверждена. Предупреждения: скрытые ссылки закрытых предложений недоступны или не показывают оформление."
+      "failed": 0,
+      "warnings": 18,
+      "reason": "12 × Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление. 6 × Закрытые продажи: скрытая ссылка оплаты возвращает 404."
     },
     {
       "name": "BI13",
@@ -56,17 +57,16 @@
     },
     {
       "name": "Система ясности",
-      "status": "failed",
-      "passed": 14,
-      "failed": 1,
-      "warnings": 0,
-      "reason": "Тайм-аут ожидания формы входа. На повторе форма появилась позднее и входная страница прошла; настройка ожидания исправлена, проверяется в CI."
+      "status": "passed",
+      "passed": 15,
+      "failed": 0,
+      "warnings": 0
     }
   ],
   "coverage": {
     "profiles": 7,
-    "pages": 85,
-    "videos": 29,
-    "checkouts": 43
+    "pages": 74,
+    "videos": 28,
+    "checkouts": 39
   }
 }
