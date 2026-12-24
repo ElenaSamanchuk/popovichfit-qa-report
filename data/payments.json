@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T21:48:32.747Z",
+  "updatedAt": "2026-12-24T21:51:44.678Z",
   "status": "failed",
   "counts": {
     "passed": 1,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('input[autocomplete=\"cc-exp\"], input[name*=\"exp\" i]').first()\n   "
+      "reason": "No success (popovichfit.nn99.ru/orders/order_xE5VKP/success): Оплата ещё не подтверждена. Обновите страницу через минуту. Тариф Qa Smoke · 1"
     },
     {
       "name": "Письмо об оплате в Gmail",
