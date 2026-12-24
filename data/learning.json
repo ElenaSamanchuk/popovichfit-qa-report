@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T18:55:09.545Z",
-  "status": "failed",
+  "updatedAt": "2026-12-24T18:57:35.585Z",
+  "status": "passed",
   "counts": {
-    "passed": 1,
-    "failed": 1,
+    "passed": 2,
+    "failed": 0,
     "blocked": 0,
     "warnings": 0,
     "skipped": 0,
@@ -18,8 +18,8 @@
     },
     {
       "name": "Сертификат выдается автоматически после выполнения условия",
-      "status": "failed",
-      "reason": "После 100% прогресса сертификат не появился в ЛК за 60 с"
+      "status": "passed",
+      "reason": "0 → 100%, выдан №PX-2026-6CF6-8ECE-BD51-59E5-39AF, в реестре auto=true."
     }
   ]
 }
