@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T21:35:37.271Z",
+  "updatedAt": "2026-12-24T21:48:32.747Z",
   "status": "failed",
   "counts": {
     "passed": 1,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "Checkout HTTP 502"
+      "reason": "locator.click: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('input[autocomplete=\"cc-exp\"], input[name*=\"exp\" i]').first()\n   "
     },
     {
       "name": "Письмо об оплате в Gmail",
