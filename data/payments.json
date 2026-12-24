@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T20:57:01.170Z",
+  "updatedAt": "2026-12-24T21:02:24.430Z",
   "status": "failed",
   "counts": {
     "passed": 1,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "page.waitForFunction: Timeout 45000ms exceeded."
+      "reason": "No success text after pay submit (pay.tbank-online.com/AC7wsflM): Назад Оплата картой Номер Очистить Срок Очистить Код Очистить Электронная "
     },
     {
       "name": "Письмо об оплате в Gmail",
