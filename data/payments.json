@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T21:51:44.678Z",
-  "status": "failed",
+  "updatedAt": "2026-12-24T21:54:58.755Z",
+  "status": "blocked",
   "counts": {
-    "passed": 1,
-    "failed": 1,
-    "blocked": 2,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 1,
     "warnings": 0,
     "skipped": 0,
     "interrupted": 0
@@ -18,13 +18,13 @@
     },
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
-      "status": "failed",
-      "reason": "No success (popovichfit.nn99.ru/orders/order_xE5VKP/success): Оплата ещё не подтверждена. Обновите страницу через минуту. Тариф Qa Smoke · 1"
+      "status": "passed",
+      "reason": "Заказ order_0yQv92 подтверждён: «Заказ оплачен!»."
     },
     {
       "name": "Письмо об оплате в Gmail",
-      "status": "blocked",
-      "reason": "Нет номера нового заказа для поиска письма."
+      "status": "passed",
+      "reason": "Найдено письмо от emails.t-bank.ru («Ваш заказ успешно оплачен»)."
     },
     {
       "name": "Календарь продаж",
