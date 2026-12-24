@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T21:54:58.755Z",
+  "updatedAt": "2026-12-24T22:22:21.841Z",
   "status": "blocked",
   "counts": {
     "passed": 3,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "passed",
-      "reason": "Заказ order_0yQv92 подтверждён: «Заказ оплачен!»."
+      "reason": "Заказ order_bmjp33 подтверждён: «Заказ оплачен!»."
     },
     {
       "name": "Письмо об оплате в Gmail",
