@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T20:31:08.412Z",
+  "updatedAt": "2026-12-24T20:35:36.075Z",
   "status": "failed",
   "counts": {
-    "passed": 0,
-    "failed": 2,
+    "passed": 1,
+    "failed": 1,
     "blocked": 2,
     "warnings": 0,
     "skipped": 0,
@@ -13,13 +13,13 @@
   "rows": [
     {
       "name": "Подписка (checkout tariff_p0nlED)",
-      "status": "failed",
-      "reason": "Subscription form text not found"
+      "status": "passed",
+      "reason": "Страница подписки открывается и отрендерилась (HTTP 200)."
     },
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "Pay button not found on checkout"
+      "reason": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('input[name*=\"pan\" i], input[name*=\"card\" i], input[autocomplet"
     },
     {
       "name": "Письмо об оплате в Gmail",
