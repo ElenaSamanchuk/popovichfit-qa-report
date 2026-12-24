@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T20:35:36.075Z",
+  "updatedAt": "2026-12-24T20:38:39.646Z",
   "status": "failed",
   "counts": {
     "passed": 1,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator('input[name*=\"pan\" i], input[name*=\"card\" i], input[autocomplet"
+      "reason": "Card input not found (host=popovichfit.nn99.ru/payments/tariff_p0nlED/checkout, frames=popovichfit.nn99.ru, inputs=text:name|email:email|pas"
     },
     {
       "name": "Письмо об оплате в Gmail",
