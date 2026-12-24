@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-24T20:42:05.677Z",
+  "updatedAt": "2026-12-24T20:46:50.283Z",
   "status": "failed",
   "counts": {
     "passed": 1,
@@ -19,7 +19,7 @@
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
       "status": "failed",
-      "reason": "Card input not found (host=popovichfit.nn99.ru/payments/tariff_p0nlED/checkout, frames=popovichfit.nn99.ru, inputs=text:name|email:email|pas"
+      "reason": "Card input not found (host=pay.tbank-online.com/vpOe6wgv, frames=pay.tbank-online.com, inputs=radio:tpay-section|radio:payment-types-section"
     },
     {
       "name": "Письмо об оплате в Gmail",
