@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-22T20:27:03.710Z",
-  "status": "blocked",
+  "updatedAt": "2026-12-24T20:31:08.412Z",
+  "status": "failed",
   "counts": {
-    "passed": 2,
-    "failed": 0,
+    "passed": 0,
+    "failed": 2,
     "blocked": 2,
     "warnings": 0,
     "skipped": 0,
@@ -12,24 +12,24 @@
   },
   "rows": [
     {
-      "name": "Разовая mock-оплата",
-      "status": "passed",
-      "reason": "Оплаченный заказ и доступ подтверждены."
+      "name": "Подписка (checkout tariff_p0nlED)",
+      "status": "failed",
+      "reason": "Subscription form text not found"
     },
     {
-      "name": "Mock-подписка действующего ученика",
-      "status": "passed",
-      "reason": "Привязка тестового способа и ежемесячный тариф подтверждены. Подписка активирована, затем отменена, доступ сохранён."
+      "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
+      "status": "failed",
+      "reason": "Pay button not found on checkout"
     },
     {
-      "name": "Первичная подписка с полной ценой",
+      "name": "Письмо об оплате в Gmail",
       "status": "blocked",
-      "reason": "Проверено оформление 11 ₽ до оплаты. Для полного сценария нужен отдельный новый QA-учащийся с доступным mock, такой сценарий пока не подтверждён."
+      "reason": "Нет номера нового заказа для поиска письма."
     },
     {
       "name": "Календарь продаж",
       "status": "blocked",
-      "reason": "Даты продаж для автоматического локального теста пока не подтверждены."
+      "reason": "Даты продаж для привязки запуска пока не переданы."
     }
   ]
 }
