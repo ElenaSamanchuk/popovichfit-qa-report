@@ -38,7 +38,117 @@
       "passed": 16,
       "failed": 0,
       "warnings": 18,
-      "reason": "12 × Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление. 6 × Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+      "reason": "12 × Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление. 6 × Закрытые продажи: скрытая ссылка оплаты возвращает 404.",
+      "warningLinks": [
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_7owz39/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_3PXZmo/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_VKZmjo/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_5K5rnP/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_BKLmnP/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_VPxOpK/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_B9DEYo/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_3o8NwP/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_v9vQDP/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_1K7zmo/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_dPkm0o/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_X9GEVK/checkout",
+          "foundOn": "https://popovichfit.ru/course_correction",
+          "status": 404,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты возвращает 404."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_pKzWbP/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_kKay8K/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_59jY4P/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_YKgvro/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_N9p0R9/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        },
+        {
+          "url": "https://lk.popovichfit.ru/payments/tariff_wo05bK/checkout",
+          "foundOn": "https://popovichfit.ru/course_power",
+          "status": 200,
+          "reason": "Закрытые продажи: скрытая ссылка оплаты не открывает ожидаемое оформление."
+        }
+      ]
     },
     {
       "name": "BI13",
