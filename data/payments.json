@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T11:06:22.689Z",
-  "status": "failed",
+  "updatedAt": "2026-12-25T13:32:10.799Z",
+  "status": "blocked",
   "counts": {
-    "passed": 1,
-    "failed": 1,
-    "blocked": 2,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 1,
     "warnings": 0,
     "skipped": 0,
     "interrupted": 0
@@ -18,13 +18,13 @@
     },
     {
       "name": "Разовая оплата Т-Банк DEMO (tariff_p0nlED)",
-      "status": "failed",
-      "reason": "No success (pay.tbank-online.com/IgnPkHYN): Назад Оплата картой Номер Очистить Срок Очистить Код Очистить Электронная почта для квитанции Оч"
+      "status": "passed",
+      "reason": "Заказ order_bOpzJp подтверждён: «Заказ оплачен!»."
     },
     {
       "name": "Письмо об оплате в Gmail",
-      "status": "blocked",
-      "reason": "Оплата не подтверждена."
+      "status": "passed",
+      "reason": "Найдено письмо от emails.t-bank.ru («Ваш заказ успешно оплачен»)."
     },
     {
       "name": "Календарь продаж",
