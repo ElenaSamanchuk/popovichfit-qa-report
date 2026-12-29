@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T14:01:25.059Z",
+  "updatedAt": "2026-12-29T14:53:49.915Z",
   "status": "failed",
   "source": "prod:lk.popovichfit.ru",
   "counts": {
-    "passed": 6,
-    "failed": 5,
+    "passed": 5,
+    "failed": 6,
     "blocked": 0,
     "warnings": 0,
     "skipped": 0,
@@ -54,8 +54,8 @@
     },
     {
       "name": "Полный глобальный поиск",
-      "status": "passed",
-      "reason": "«Таз» и «  таз  » совпадают (53 шт., курсы: #89, #90)."
+      "status": "failed",
+      "reason": "«Таз»: 50, «  таз  »: 53, совпадение=false, курсы=89/90."
     },
     {
       "name": "Границы диапазонов длительности",
