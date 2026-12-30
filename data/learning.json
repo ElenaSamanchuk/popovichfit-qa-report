@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T14:36:17.893Z",
+  "updatedAt": "2026-12-30T06:18:48.842Z",
   "status": "passed",
   "counts": {
     "passed": 2,
@@ -19,7 +19,7 @@
     {
       "name": "Сертификат выдается автоматически после выполнения условия",
       "status": "passed",
-      "reason": "0 → 100%, выдан №PX-2026-AD6A-A2FE-AC85-995A-EFE0, в реестре auto=true."
+      "reason": "0 → 100%, выдан №PX-2026-4E67-27EF-293C-6C2C-84C2, в реестре auto=true."
     }
   ]
 }
